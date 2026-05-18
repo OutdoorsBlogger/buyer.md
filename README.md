@@ -10,7 +10,7 @@ Your file. Your data. Your move.
 ---
 buyer_md_version: 0.1
 updated: 2026-05-17
-handle: Homer
+handle: Homer Simpson
 region: Athens, GA (coastal Southeast leanings)
 ---
 
@@ -144,5 +144,6 @@ MIT. Use it, fork it, sell tools around it, build whatever you want.
 
 ## Credits
 
-Started by [Homer Marchand](https://github.com/homer) as a small open spec.
+Started by Wade Sonenberg, who also builds [Bot It AI](https://botitai.com) — the seller-side counterpart for agentic commerce on Shopify.
+
 Built in public. Pull requests welcome.

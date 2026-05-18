@@ -13,6 +13,7 @@ sizes:
   measurements: { chest: 42, sleeve: 34 }
   brand_overrides:
     patagonia_tops: M
+    
 
 budget:
   default: { low: 50, high: 200 }
@@ -34,11 +35,11 @@ agent:
 
 Serial founder, boater, fisherman, Vizsla owner. Based in Athens, GA, but most of what I buy gets used on or near the water — the Georgia ICW, the Florida coast down to Mosquito Lagoon, Charleston in the lowcountry. I run a 1999 Key West walkaround with a 2004 Yamaha and I'm on it more than is reasonable.
 
-I dress for function first but I have opinions. Most of my closet is black, with some muted earth tones when I want to feel fancy. I'd rather buy one good thing and wear it out than three okay things and replace them every year.
+I dress for function first but I have opinions. Most of my closet is green and blue, with some muted earth tones when I want to feel fancy. I'd rather buy one good thing and wear it out than three okay things and replace them every year.
 
 # Style
 
-Mostly black. Charcoal, navy, olive, and sand all acceptable. Nautical themes welcome but not costume-y — I'll wear a striped Breton tee, not a captain's hat. Workwear-adjacent silhouettes (Filson, Topo Designs, Free Fly) over anything preppy.
+Mostly earthtone. Charcoal, navy, olive, and sand all acceptable. Nautical themes welcome but not costume-y — I'll wear a striped Breton tee, not a captain's hat. Workwear-adjacent silhouettes (Filson, Topo Designs, Free Fly) over anything preppy.
 
 Materials: natural fibers when possible. Cotton, wool, linen, leather. I'll wear performance synthetics for actual performance (rain shells, sun shirts, technical pants on the boat) but not for everyday clothing. No polyester polos, no fast fashion blends.
 
