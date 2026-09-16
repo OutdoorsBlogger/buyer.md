@@ -8,8 +8,8 @@ Your file. Your data. Your move.
 
 ```yaml
 ---
-buyer_md_version: 0.1
-updated: 2026-05-17
+buyer_md_version: 0.2
+updated: 2026-09-16
 handle: Homer Simpson
 region: Athens, GA (coastal Southeast leanings)
 ---
@@ -56,7 +56,7 @@ It's not an app. It's not a service. It's not a startup. It's a convention — a
 
 ## How to use it
 
-1. **Write one.** Hand-edit the [template](./templates/personal.template.md), copy the [example](./examples/personal.buyer.md), or use the [builder](https://buyermd.org) to generate one through a short conversation.
+1. **Write one.** Hand-edit the [template](./templates/personal.template.md), copy an [example](./examples/), or use the [builder](https://buyermd.org/builder/) to generate one through a short questionnaire.
 2. **Save it somewhere you can find it.** A note, a file, a Claude Project, a GitHub gist — whatever works.
 3. **Paste it.** When you start a shopping conversation with an AI agent, paste your buyer.md at the top. Or upload it as a file. Or drop it into your Claude Project. The agent reads it like any other context.
 4. **Update it when you change.** New size, new taste, new boat? Edit the file. It's just Markdown.
@@ -86,6 +86,7 @@ Agents handle Markdown with YAML frontmatter natively. The structured fields (si
 - **Sizes** — across categories, with brand overrides where they matter.
 - **Style** — palette, themes, materials, fit, vibe. What you're drawn to.
 - **Don't show me** — anti-preferences. Often higher-signal than preferences.
+- **Values** — what you won't buy, what you'd rather not, who you'd rather support, and how hard you mean each one.
 - **Use contexts** — boat, office, travel, gym. Each a short paragraph.
 - **Things I own and love / Things that didn't work** — optional, very high-signal.
 - **Notes to the agent** — confirmation thresholds, autonomy, how to talk to you.
@@ -93,6 +94,42 @@ Agents handle Markdown with YAML frontmatter natively. The structured fields (si
 Every section is optional. The shortest useful buyer.md is maybe 20 lines. The longest you'd want is maybe 200.
 
 Full details in [SPEC.md](./SPEC.md).
+
+## Values, boycotts, and campaigns (new in 0.2)
+
+Most boycotts don't fail on principle. They fail on memory: you needed a phone charger by tomorrow and the store you swore off was the first result. An agent doesn't forget. Version 0.2 gives the file a place to hold that.
+
+```yaml
+brands:
+  avoid:
+    - { name: Amazon Basics, weight: 0.6, reason: "prefer independents when the gap is small" }
+  block:
+    - { name: Burns Power & Paper, scope: parent, reason: "river discharge violations", expires: 2027-09-16 }
+
+vendors:
+  prefer: [local bookstores, Bookshop.org, direct from brand]
+
+campaigns:
+  - url: https://example.org/forests.campaign.json
+    pin: "2026.09.1"
+    mode: enforce
+
+support:
+  - org: Springfield River Alliance
+    affiliate: springfieldriver
+
+agent:
+  disclose_reasons: on_purchase
+  verify_claims: registry
+```
+
+- **`block`** is a hard no. **`avoid`** is a soft no with a weight. **`vendors`** separates who you buy *from* from *what* you buy.
+- **`campaigns`** subscribes your agent to a published list, the way a browser subscribes to an ad-block filter list. You pin the version you reviewed; an update can loosen restrictions on its own but can only tighten them with your say-so. The list format is its own small spec: [CAMPAIGN.md](./CAMPAIGN.md).
+- **`support`** routes affiliate commission to organizations you choose. It never changes what you buy.
+- **`expires`** goes on everything values-related, because a boycott that outlives your reason for it isn't activism, it's a habit.
+- **`disclose_reasons`** lets your agent tell a merchant *why* they won the sale. **`verify_claims`** sets how much proof a merchant's sustainability badge needs before it counts.
+
+See [`examples/lisa.buyer.md`](./examples/lisa.buyer.md) for a values-heavy file and [`examples/springfield-river.campaign.json`](./examples/springfield-river.campaign.json) for a campaign file (fictional publisher, fictional targets).
 
 ## What buyer.md is *not*
 
@@ -117,24 +154,29 @@ If you're building an agent that should read buyer.md files, the [SPEC.md](./SPE
 - File structure and required fields
 - How to parse frontmatter vs. prose
 - How to handle conflicts between structured and prose values
+- Precedence between your own lists, subscribed campaigns, and merchant claims
+- Treating buyer.md and campaign files as untrusted data
 - Versioning and compatibility
 - Agent behavior expectations (confirmation thresholds, disclosure tiers, autonomy)
+
+If you're building something that *publishes* lists for agents to subscribe to, read [CAMPAIGN.md](./CAMPAIGN.md) and validate against [`schema/campaign-0.1.schema.json`](./schema/campaign-0.1.schema.json).
 
 ## The builder
 
 A small companion site at [buyermd.org](https://buyermd.org) walks you through writing your first buyer.md in a few minutes. It uses an LLM to draft your file from a short conversation, then hands you a download. No account required, nothing stored.
 
-The builder lives in [/builder](./builder/) in this repo. If you'd rather run it locally with your own API key, that's supported too.
+The site's validator also checks 0.2 files: paste one at [buyermd.org/validator](https://buyermd.org/validator/).
 
 ## Project status
 
-**v0.1.** Early. The spec will change. The convention will evolve. File issues, send PRs, fork it, break it, improve it.
+**v0.2.** Early. The spec will change. The convention will evolve. File issues, send PRs, fork it, break it, improve it. See [CHANGELOG.md](./CHANGELOG.md) for what moved between versions.
 
 ## Related conventions
 
 - [SOUL.md](https://github.com/aaronjmars/soul.md) — agent personality
 - [taste.md](https://github.com/PitayaK/taste.md) — agent-observed human taste across all domains
 - [AGENTS.md](https://agents.md) — agent behavior configuration for codebases
+- Commerce protocols (UCP, ACP, AP2) — how an agent talks to a merchant and a payment network. buyer.md is what it knows about *you* before that conversation starts.
 
 buyer.md is the commerce-shaped piece of this emerging family. It's the one you hand to an agent when you want it to *buy things for you*.
 

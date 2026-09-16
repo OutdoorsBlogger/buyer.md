@@ -1,6 +1,6 @@
 ---
-buyer_md_version: "0.1"
-updated: 2026-05-17
+buyer_md_version: "0.2"
+updated: 2026-09-16
 handle: Marge
 region: Springfield, IL
 climate: humid continental

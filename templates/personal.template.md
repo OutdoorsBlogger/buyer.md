@@ -1,6 +1,7 @@
 ---
-buyer_md_version: 0.1
+buyer_md_version: 0.2
 updated: YYYY-MM-DD
+# review_by: YYYY-MM-DD   # optional: when the agent should ask you to re-read this whole file
 handle: # what should the agent call you?
 region: # city, state, country — used for climate/availability
 currency: USD
@@ -22,12 +23,38 @@ budget:
 
 brands:
   love: []   # brands you'd happily buy from
-  block: []  # brands to never suggest
+  avoid: []  # soft no. entries can be plain names or { name: , weight: 0-1, reason: , expires: YYYY-MM-DD }
+  block: []  # hard no. entries can be plain names or { name: , scope: brand|parent|category, reason: , expires: }
+
+# vendors:            # who you buy FROM, as opposed to WHAT you buy
+#   prefer: []
+#   avoid: []
+#   block: []
+
+# delivery:
+#   speed: standard   # fastest | standard | cheapest | no_preference
+#   max_days:         # hard ceiling
+#   consolidate: true # fewer boxes over faster arrival
+#   pickup_ok: true
+#   packaging: minimal  # minimal | plastic_free | no_preference
+
+# campaigns:          # published boycott/buycott lists your agent should follow. see CAMPAIGN.md
+#   - url: https://example.org/something.campaign.json
+#     pin: "2026.09.1"   # the campaign version you reviewed. no pin = advise only
+#     mode: advise       # advise | enforce
+#     expires: YYYY-MM-DD
+
+# support:            # organizations to route affiliate commission to, in priority order
+#   - org:
+#     url:
+#     affiliate:      # their public affiliate tag. never an account login
 
 agent:
   autonomy: suggest  # suggest | cart | checkout
   confirm_above: 200  # always confirm before any action above this amount (in currency above)
   ask_before_sharing: [real_name, full_address, phone, payment]
+  # disclose_reasons: never   # never | on_purchase | always — may the agent tell merchants why?
+  # verify_claims: any        # any | registry | attested — proof needed before a merchant claim counts
 ---
 
 <!-- Everything below is prose. Every section is optional. Write what you'd want a thoughtful personal shopper to know. -->
@@ -51,6 +78,14 @@ What you're drawn to. What you'd describe yourself as wearing on a good day.
 <!--
 Anti-preferences. Brands, styles, materials, fits to avoid.
 Often the highest-signal section.
+-->
+
+# Values
+
+<!--
+Optional. The why behind your avoid/block lists, campaigns, and supported orgs.
+How much more you'll pay to honor them, and where you'd compromise.
+"I'll pay 15% more to avoid a marketplace, but not 50%."
 -->
 
 # Use contexts

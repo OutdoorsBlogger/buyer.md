@@ -1,0 +1,95 @@
+{
+  "campaign_version": "0.1",
+  "id": "springfield-river-2026",
+  "name": "Keep the Springfield River Swimmable",
+  "publisher": {
+    "name": "Springfield River Alliance",
+    "url": "https://springfieldriver.example.org",
+    "contact": "campaigns@springfieldriver.example.org"
+  },
+  "version": "2026.09.1",
+  "updated": "2026-09-16",
+  "review_by": "2027-03-01",
+  "status": "active",
+  "summary": "Two paper and packaging companies upstream of Springfield have repeat discharge violations. We are asking subscribers to route paper-product purchases away from them and toward two certified mills that have offered our members a discount. No preferred target has paid the Alliance for placement; the discount codes are standard public affiliate arrangements.",
+  "exit_criteria": "A target is marked resolved when it has twelve consecutive months without a discharge violation on the state EPD register and publishes third-party water testing quarterly.",
+  "targets": [
+    {
+      "type": "parent",
+      "name": "Burns Power & Paper",
+      "identifiers": {
+        "domains": ["burnspaper.example"],
+        "brands": ["Burns Bright", "Sector 7G Tissue", "Excellent Towels"]
+      },
+      "action": "block",
+      "reasons": [
+        "Three state EPD discharge violations on the Springfield River since 2024.",
+        "Declined to publish water-testing results after a written request in 2026-02."
+      ],
+      "evidence": [
+        { "title": "State EPD enforcement order", "url": "https://springfieldriver.example.org/evidence/epd-2026-04.pdf", "date": "2026-04-02" },
+        { "title": "Alliance letter and response log", "url": "https://springfieldriver.example.org/evidence/burns-correspondence", "date": "2026-02-14" }
+      ],
+      "alternatives": [
+        { "name": "Springfield Paper Co.", "url": "https://springfieldriver.example.org/alt/spc", "note": "FSC-certified, closed-loop water, ships nationally." }
+      ],
+      "status": "active",
+      "expires": "2027-09-16"
+    },
+    {
+      "type": "brand",
+      "name": "Globex Packaging",
+      "identifiers": { "domains": ["globexpack.example"], "parent": "Globex Corporation" },
+      "action": "avoid",
+      "weight": 0.7,
+      "reasons": [
+        "One discharge violation in 2025; remediation plan filed but not yet verified."
+      ],
+      "evidence": [
+        { "title": "Globex remediation filing", "url": "https://springfieldriver.example.org/evidence/globex-2025-11.pdf", "date": "2025-11-20" }
+      ],
+      "alternatives": [
+        { "name": "Shelbyville Box Works", "note": "Recycled corrugated, regional delivery only." }
+      ],
+      "status": "negotiating",
+      "expires": "2027-03-01"
+    },
+    {
+      "type": "brand",
+      "name": "Springfield Paper Co.",
+      "identifiers": { "domains": ["springfieldpaper.example"] },
+      "action": "prefer",
+      "weight": 0.8,
+      "reasons": [
+        "FSC-certified fiber and closed-loop water since 2023; publishes quarterly testing."
+      ],
+      "evidence": [
+        { "title": "FSC certificate lookup", "url": "https://springfieldriver.example.org/evidence/spc-fsc", "date": "2026-01-10" }
+      ],
+      "expires": "2027-09-16"
+    },
+    {
+      "type": "category",
+      "name": "recycled paper products",
+      "action": "prefer",
+      "weight": 0.4,
+      "reasons": ["General preference for post-consumer recycled content in paper goods."],
+      "expires": "2027-09-16"
+    }
+  ],
+  "offers": [
+    {
+      "target": "Springfield Paper Co.",
+      "code": "RIVER15",
+      "description": "15% off a first order for Alliance subscribers.",
+      "url": "https://springfieldriver.example.org/alt/spc",
+      "expires": "2026-12-31"
+    }
+  ],
+  "affiliate": {
+    "tag": "springfieldriver",
+    "programs": ["ShareASale", "Impact"],
+    "policy_url": "https://springfieldriver.example.org/affiliate-policy"
+  },
+  "signature": null
+}

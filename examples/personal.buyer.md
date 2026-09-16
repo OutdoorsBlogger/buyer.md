@@ -1,6 +1,6 @@
 ---
-buyer_md_version: 0.1
-updated: 2026-05-17
+buyer_md_version: 0.2
+updated: 2026-09-16
 handle: Homer
 region: Athens, GA
 climate: humid subtropical
@@ -13,7 +13,7 @@ sizes:
   measurements: { chest: 42, sleeve: 34 }
   brand_overrides:
     patagonia_tops: M
-    
+
 
 budget:
   default: { low: 50, high: 200 }
