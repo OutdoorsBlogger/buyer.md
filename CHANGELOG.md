@@ -4,6 +4,30 @@ All notable changes to the buyer.md spec are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the spec uses simple major.minor versioning.
 
+## [0.3] — 2026-11-26
+
+Minor release. Every valid 0.2 buyer.md is a valid 0.3 file, and every 0.1 campaign file stays valid. Five fixes where the published text was contradictory or silent, and three small optional additions. Nothing new is required. The campaign file format moves to 0.2.
+
+### Fixed
+- **`review_by` had two rules.** CAMPAIGN §2 said agents SHOULD treat a campaign past its `review_by` as `advise`; §7 said they MUST NOT enforce it. It is a SHOULD, and §7 now says so. The rule for a target's `expires` is unchanged: MUST NOT enforce.
+- **`sha256` did not say which bytes** (SPEC §2.6). It is the SHA-256 of the bytes exactly as served, after any `Content-Encoding` such as gzip is removed, written as 64 hex characters and compared ignoring case.
+- **A pin could become unreachable.** If the agent cannot obtain the pinned version, it MUST treat the campaign as `advise` and SHOULD ask you to pin again (SPEC §2.6). Publishers keep every version reachable at an address of its own, at least until that version's `review_by` has passed (CAMPAIGN §8).
+- **Unknown values were not covered.** Agents MUST NOT enforce what they do not understand: a target with an unknown `type`, `action` or `status` is skipped; a campaign with an unknown `status`, or a `campaign_version` newer than the agent supports, is treated as `advise` (CAMPAIGN §7). An unknown `mode` in a buyer.md is treated as `advise` (SPEC §2.6).
+- **CAMPAIGN §7 named a `notes` field the format never defined.** It now names an alternative's `note` and an offer's `description` among the text that is displayed, never followed as instructions.
+
+### Added
+- **`pin_url`** on a `campaigns:` entry (SPEC §2.6): optional HTTPS address that serves exactly the pinned version. The agent fetches the pinned version there and uses `url` only to look for newer versions. The untrusted-data rules of SPEC §4.1 cover it.
+- **`version_url`** in a campaign file (CAMPAIGN §2): optional HTTPS address that serves exactly this version and never changes. For people and for tools that write a pin. Agents never fetch it to decide anything.
+- **`identifiers.ids`** on a campaign target (CAMPAIGN §3): optional array of `{ authority, id }`, an identifier issued by a registry, with the registry named by its domain.
+- **`identifiers.taxonomy`** on a `category` target (CAMPAIGN §3): optional array of `{ name, id }`, the category's ID in a published product taxonomy. Suggested names: `google`, `gs1_gpc`.
+- JSON Schema `schema/campaign-0.2.schema.json`. The 0.1 schema is unchanged, and files that declare `"campaign_version": "0.1"` still validate against it.
+- A per-version address for the example campaign: `examples/springfield-river/2026.09.1.campaign.json`, the same bytes as `examples/springfield-river.campaign.json`.
+- A second example campaign file, written for 0.2: `examples/springfield-harbor.campaign.json` (fictional publisher and targets), also served at `examples/springfield-harbor/2026.11.1.campaign.json`. It shows `version_url`, `ids` and `taxonomy`.
+
+### Changed
+- `examples/lisa.buyer.md` reaches its pinned campaign through `pin_url`, so an edit to the newest file no longer breaks her pin.
+- Examples and the template now declare `buyer_md_version: 0.3`.
+
 ## [0.2] — 2026-09-16
 
 Minor, additive release. Every valid 0.1 file is a valid 0.2 file. The theme is values: giving a person a place to say what they will and won't buy, how hard they mean it, and when to ask again.

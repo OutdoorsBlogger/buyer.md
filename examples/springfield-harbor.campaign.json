@@ -1,0 +1,56 @@
+{
+  "campaign_version": "0.2",
+  "id": "springfield-harbor-2026",
+  "name": "Say Where the Fish Came From",
+  "publisher": {
+    "name": "Springfield Harbor Watch",
+    "url": "https://harborwatch.example.org",
+    "contact": "lists@harborwatch.example.org"
+  },
+  "version": "2026.11.1",
+  "version_url": "https://raw.githubusercontent.com/OutdoorsBlogger/buyer.md/main/examples/springfield-harbor/2026.11.1.campaign.json",
+  "updated": "2026-11-26",
+  "review_by": "2027-05-26",
+  "status": "active",
+  "summary": "Most canned seafood does not say where or how the fish was caught. We ask subscribers to lean away from one cannery that refused to say, and a little away from canned seafood in general until labels improve. This list prefers no one and carries no offers and no affiliate tag. Harbor Watch has taken no money from anyone named in it.",
+  "exit_criteria": "A target is marked resolved when every tin it sells states the catch area and the catch method.",
+  "targets": [
+    {
+      "type": "brand",
+      "name": "Capital City Cannery",
+      "identifiers": {
+        "domains": ["capitalcitycannery.example"],
+        "ids": [{ "authority": "wikidata.org", "id": "Q4115189" }]
+      },
+      "action": "avoid",
+      "weight": 0.8,
+      "reasons": [
+        "Declined a written request in 2026-09 to state catch area and method on its labels."
+      ],
+      "evidence": [
+        { "title": "Harbor Watch label survey", "url": "https://harborwatch.example.org/evidence/label-survey-2026", "date": "2026-10-05" }
+      ],
+      "alternatives": [
+        { "name": "Any tin that states its catch area and method" }
+      ],
+      "expires": "2027-11-26"
+    },
+    {
+      "type": "category",
+      "name": "Canned seafood",
+      "identifiers": {
+        "taxonomy": [{ "name": "google", "id": "5813" }]
+      },
+      "action": "avoid",
+      "weight": 0.2,
+      "reasons": [
+        "Catch area and method are missing from most labels in this category."
+      ],
+      "alternatives": [
+        { "name": "Fresh or frozen seafood with a stated catch area" }
+      ],
+      "expires": "2027-11-26"
+    }
+  ],
+  "x_example_note": "Fictional publisher and targets. Q4115189 is Wikidata's sandbox item, used so the example points at no real company."
+}

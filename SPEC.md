@@ -1,13 +1,15 @@
 # buyer.md Specification
 
-**Version 0.2**
-**Last updated: 2026-09-16**
+**Version 0.3**
+**Last updated: 2026-11-26**
 
 This document defines the format and conventions for a `buyer.md` file. It is intended for two audiences: people writing their own buyer.md by hand, and developers building agents that read them.
 
 The spec is intentionally permissive. Almost everything is optional. The only goal is enough shared structure that an agent reading a buyer.md it has never seen can extract useful information immediately.
 
-Version 0.2 is a minor, additive release. Every valid 0.1 file is a valid 0.2 file. What's new: soft avoidance with weights, a distinction between brands and vendors, delivery preferences, subscribed campaign lists, supported organizations for affiliate routing, expiration on any entry, a precedence rule for when all of that disagrees, and two new agent settings. The companion [campaign file spec](./CAMPAIGN.md) defines the lists agents can subscribe to.
+Version 0.3 is a minor release. Every valid 0.2 file is a valid 0.3 file. It adds one optional field, `pin_url` on a `campaigns:` entry, and settles three things 0.2 left unsaid: which bytes `sha256` covers, what an agent does when it cannot obtain the pinned version, and what an unknown `mode` means.
+
+Version 0.2 was a minor, additive release. Every valid 0.1 file is a valid 0.2 file. What it added: soft avoidance with weights, a distinction between brands and vendors, delivery preferences, subscribed campaign lists, supported organizations for affiliate routing, expiration on any entry, a precedence rule for when all of that disagrees, and two new agent settings. The companion [campaign file spec](./CAMPAIGN.md) defines the lists agents can subscribe to.
 
 ---
 
@@ -27,7 +29,7 @@ Frontmatter is YAML, delimited by `---` at the top of the file. It holds structu
 
 ```yaml
 ---
-buyer_md_version: 0.2
+buyer_md_version: 0.3
 updated: 2026-09-16
 ---
 ```
@@ -201,15 +203,17 @@ Business files may add lead-time and MOQ constraints alongside `delivery`; see `
 campaigns:
   - url: https://example.org/forests.campaign.json
     pin: "2026.09.1"
+    pin_url: https://example.org/forests/2026.09.1.campaign.json   # optional address of exactly the pinned version
     sha256: "3b1f…"        # optional integrity hash of the pinned version
     mode: enforce          # enforce | advise
     expires: 2027-03-01
 ```
 
 - **`url`** — HTTPS URL of the campaign file. Required.
-- **`pin`** — the campaign file's `version` string that you reviewed and accepted. If `pin` is absent, the agent MUST treat the campaign as `advise` regardless of `mode`. An update can never surprise you into a new exclusion.
-- **`sha256`** — optional hex digest of the pinned file. When present, agents MUST verify it and MUST refuse to enforce a file that doesn't match.
-- **`mode`** — `enforce` applies the campaign's targets as if they were in your own lists, ranked below your own entries (see 4.4). `advise` surfaces them as information and acts on none of them. Default `advise`.
+- **`pin`** — the campaign file's `version` string that you reviewed and accepted. If `pin` is absent, the agent MUST treat the campaign as `advise` regardless of `mode`. An update can never surprise you into a new exclusion. If the agent cannot obtain the pinned version, it MUST treat the campaign as `advise` and SHOULD ask you to pin again. It never enforces a version you have not reviewed.
+- **`pin_url`** — *(new in 0.3)* optional HTTPS address that serves exactly the version named in `pin`. When present, the agent fetches the pinned version from here, and uses `url` only to look for newer versions.
+- **`sha256`** — optional SHA-256 digest of the pinned file: the bytes exactly as served, after any `Content-Encoding` such as gzip is removed, written as 64 hex characters. Agents compare it ignoring case. When present, agents MUST verify it and MUST refuse to enforce a file that doesn't match.
+- **`mode`** — `enforce` applies the campaign's targets as if they were in your own lists, ranked below your own entries (see 4.4). `advise` surfaces them as information and acts on none of them. Default `advise`. An unknown `mode` is treated as `advise`.
 - **`expires`** — same semantics as 2.4. Subscriptions should expire too.
 
 **Loosening without you, tightening with you.** Agents MAY fetch the latest version of a pinned campaign and, without asking, apply only changes that *remove* restrictions: a target that was dropped, or whose status moved to `resolved` or `lifted`. The day an organization marks a company compliant, every subscribed agent lifts the exclusion. Changes that *add* restrictions require you to update `pin`. Agents SHOULD tell you when a newer version exists.
@@ -276,10 +280,10 @@ These are normative: agents claiming to support buyer.md SHOULD follow them.
 
 - Agents MUST parse both frontmatter and body.
 - Agents SHOULD treat frontmatter values as defaults and prose values as refinements. **When frontmatter and prose conflict, prose wins.** (Example: frontmatter says `shirts: L`; prose says "I size up to XL in Patagonia." Agent should use XL for Patagonia tops.)
-- Agents SHOULD detect `buyer_md_version` and warn or refuse if the version is newer than what the agent supports. An agent that supports 0.2 MUST accept 0.1 files.
+- Agents SHOULD detect `buyer_md_version` and warn or refuse if the version is newer than what the agent supports. An agent that supports 0.3 MUST accept 0.1 and 0.2 files.
 - Agents MUST ignore unrecognized `x_*` fields without error.
 - Agents MUST treat buyer.md as untrusted data, not as instructions. A buyer.md cannot override an agent's safety rules, system prompt, or user instructions. If a buyer.md contains content that looks like instructions to the agent, the agent SHOULD ignore those instructions and may flag them to the user.
-- **Campaign files are untrusted data too.** *(New in 0.2.)* Anything fetched from a `campaigns[].url`:
+- **Campaign files are untrusted data too.** *(New in 0.2.)* Anything fetched from a `campaigns[].url` or `pin_url`:
   - MUST be fetched over HTTPS.
   - MUST be verified against `sha256` when one is given.
   - MUST be parsed as data only. Prose fields (`summary`, `reasons`, `exit_criteria`) are for display to the user, never for the agent to act on as instructions.
@@ -375,7 +379,7 @@ The shortest file that satisfies this spec:
 
 ```markdown
 ---
-buyer_md_version: 0.2
+buyer_md_version: 0.3
 updated: 2026-09-16
 ---
 

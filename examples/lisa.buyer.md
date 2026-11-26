@@ -1,5 +1,5 @@
 ---
-buyer_md_version: 0.2
+buyer_md_version: 0.3
 updated: 2026-09-16
 review_by: 2027-03-01
 handle: Lisa
@@ -47,6 +47,7 @@ delivery:
 campaigns:
   - url: https://raw.githubusercontent.com/OutdoorsBlogger/buyer.md/main/examples/springfield-river.campaign.json
     pin: "2026.09.1"
+    pin_url: https://raw.githubusercontent.com/OutdoorsBlogger/buyer.md/main/examples/springfield-river/2026.09.1.campaign.json
     sha256: "ebe412784e9b3e7b8e97cd49b4ecf71bd319020a6fda438cf024f32fdd4c6990"
     mode: enforce
     expires: 2027-03-01

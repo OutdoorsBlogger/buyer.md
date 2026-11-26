@@ -8,7 +8,7 @@ Your file. Your data. Your move.
 
 ```yaml
 ---
-buyer_md_version: 0.2
+buyer_md_version: 0.3
 updated: 2026-09-16
 handle: Homer Simpson
 region: Athens, GA (coastal Southeast leanings)
@@ -129,7 +129,7 @@ agent:
 - **`expires`** goes on everything values-related, because a boycott that outlives your reason for it isn't activism, it's a habit.
 - **`disclose_reasons`** lets your agent tell a merchant *why* they won the sale. **`verify_claims`** sets how much proof a merchant's sustainability badge needs before it counts.
 
-See [`examples/lisa.buyer.md`](./examples/lisa.buyer.md) for a values-heavy file and [`examples/springfield-river.campaign.json`](./examples/springfield-river.campaign.json) for a campaign file (fictional publisher, fictional targets).
+See [`examples/lisa.buyer.md`](./examples/lisa.buyer.md) for a values-heavy file and [`examples/springfield-river.campaign.json`](./examples/springfield-river.campaign.json) for a campaign file (fictional publisher, fictional targets). [`examples/springfield-harbor.campaign.json`](./examples/springfield-harbor.campaign.json) is a second one that uses the keys added in campaign format 0.2.
 
 ## What buyer.md is *not*
 
@@ -159,17 +159,17 @@ If you're building an agent that should read buyer.md files, the [SPEC.md](./SPE
 - Versioning and compatibility
 - Agent behavior expectations (confirmation thresholds, disclosure tiers, autonomy)
 
-If you're building something that *publishes* lists for agents to subscribe to, read [CAMPAIGN.md](./CAMPAIGN.md) and validate against [`schema/campaign-0.1.schema.json`](./schema/campaign-0.1.schema.json).
+If you're building something that *publishes* lists for agents to subscribe to, read [CAMPAIGN.md](./CAMPAIGN.md) and validate against [`schema/campaign-0.2.schema.json`](./schema/campaign-0.2.schema.json).
 
 ## The builder
 
 A small companion site at [buyermd.org](https://buyermd.org) walks you through writing your first buyer.md in a few minutes. It uses an LLM to draft your file from a short conversation, then hands you a download. No account required, nothing stored.
 
-The site's validator also checks 0.2 files: paste one at [buyermd.org/validator](https://buyermd.org/validator/).
+The site's validator also checks 0.2 and 0.3 files: paste one at [buyermd.org/validator](https://buyermd.org/validator/).
 
 ## Project status
 
-**v0.2.** Early. The spec will change. The convention will evolve. File issues, send PRs, fork it, break it, improve it. See [CHANGELOG.md](./CHANGELOG.md) for what moved between versions.
+**v0.3.** Early. The spec will change. The convention will evolve. File issues, send PRs, fork it, break it, improve it. See [CHANGELOG.md](./CHANGELOG.md) for what moved between versions.
 
 ## Related conventions
 

@@ -1,5 +1,5 @@
 ---
-buyer_md_version: 0.2
+buyer_md_version: 0.3
 updated: YYYY-MM-DD
 # review_by: YYYY-MM-DD   # optional: when the agent should ask you to re-read this whole file
 handle: # what should the agent call you?

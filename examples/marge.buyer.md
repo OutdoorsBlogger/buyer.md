@@ -1,5 +1,5 @@
 ---
-buyer_md_version: "0.2"
+buyer_md_version: "0.3"
 updated: 2026-09-16
 handle: Marge
 region: Springfield, IL
